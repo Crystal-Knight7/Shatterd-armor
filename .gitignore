@@ -1,0 +1,11 @@
+.agent/
+.tools/
+build/
+sourcemap.json
+roblox.yml
+__pycache__/
+*.rbxl.lock
+.env
+# Place files stay out of git, so the loop's cleanup never deletes them.
+*.rbxl
+*.rbxlx
