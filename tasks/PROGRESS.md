@@ -6,7 +6,7 @@
 - T03 Server shot validation: blocked
 - T04 Guns that work in game: to do
 - T05 Bots, so a lone player has a fight: to do
-- T06 Match rules: to do
+- T06 Match rules: blocked
 - T07 Full match loop and HUD: to do
 - T08 War machine stats: to do
 - T09 Call down and pilot a war machine: to do
@@ -34,4 +34,12 @@
 2026-12-27 16:33 T03 attempt 3: Server shot validation
 2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8782 tokens) exceeds the available context size (8192 tokens), try increas
 2026-12-27 16:33 saving: T03: blocked, help requested
+2026-12-27 16:33 NOTIFY: T03 is stuck. Send help/T03.md to Claude.
+2026-12-27 16:33 T06 attempt 1: Match rules
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8439 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 T06 attempt 2: Match rules
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8752 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 T06 attempt 3: Match rules
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8768 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 saving: T06: blocked, help requested
 ```
