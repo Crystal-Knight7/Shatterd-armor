@@ -3,7 +3,7 @@
 ## Tasks
 - T01 Playtest the movement gym and fix what is broken: to do
 - T02 War machine meter: done
-- T03 Server shot validation: to do
+- T03 Server shot validation: blocked
 - T04 Guns that work in game: to do
 - T05 Bots, so a lone player has a fight: to do
 - T06 Match rules: to do
@@ -27,4 +27,11 @@
 2026-12-27 10:38 T02 attempt 1: War machine meter
 2026-12-27 15:54 T02 DONE
 2026-12-27 15:54 saving: T02: War machine meter
+2026-12-27 15:54 T03 attempt 1: Server shot validation
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Model unloaded by user or API request."}
+2026-12-27 16:33 T03 attempt 2: Server shot validation
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8790 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 T03 attempt 3: Server shot validation
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8782 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 saving: T03: blocked, help requested
 ```
