@@ -26,6 +26,30 @@ ALLOWED = ("docs/notes/",)
 
 def log(message):
     print(f"[{time.strftime('%H:%M:%S')}] {message}", flush=True)
+    WORK.mkdir(exist_ok=True)
+    with open(WORK / "progress.log", "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M')} {message.strip()}\n")
+
+def write_progress():
+    """tasks/PROGRESS.md: where the work stands, saved to GitHub with every commit."""
+    tasks, state = read_json(BACKLOG, []), read_json(STATE, {})
+    history = WORK / "progress.log"
+    lines = history.read_text(encoding="utf-8").splitlines()[-150:] if history.exists() else []
+    rows = "".join(f"- {t['id']} {t['title']}: {state.get(t['id'], 'to do')}\n" for t in tasks)
+    (ROOT / "tasks" / "PROGRESS.md").write_text(
+        "# Progress\n\n## Tasks\n" + rows + "\n## Recent activity\n```\n" + "\n".join(lines) + "\n```\n",
+        encoding="utf-8")
+
+def recover():
+    """If the loop was stopped mid-task, set the half-done work aside so it can start again."""
+    marker = WORK / "current"
+    if not marker.exists():
+        return
+    task_id = marker.read_text(encoding="utf-8").strip()
+    if git("status", "--porcelain").strip():
+        git("stash", "push", "--include-untracked", "--message", f"interrupted {task_id}")
+    marker.unlink()
+    log(f"{task_id} was interrupted; starting it again (old work is in git stash)")
 
 def git(*args, check=True):
     result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -196,6 +220,8 @@ def notify(message):
         subprocess.run(["osascript", "-e", script], capture_output=True)
 
 def save(message):
+    log(f"saving: {message}")
+    write_progress()
     git("add", "--all")
     git("commit", "--quiet", "-m", message)
     if git("remote").strip():
@@ -227,6 +253,8 @@ def discard():
 
 def do_task(model, task, studio):
     head = git("rev-parse", "HEAD").strip()
+    WORK.mkdir(exist_ok=True)
+    (WORK / "current").write_text(task["id"], encoding="utf-8")
     failures, failure, patch = [], None, ""
     for attempt in range(1, ATTEMPTS + 1):
         log(f"{task['id']} attempt {attempt}: {task['title']}")
@@ -234,6 +262,8 @@ def do_task(model, task, studio):
             discard()
         failure = run_agent(model, "build", build_prompt(task, attempt, failure), studio and task["kind"] == "studio")
         keep_head(head)
+        if failure and (WORK / "build.log").exists():  # keep the real error, not just the exit code
+            failure += "\n" + (WORK / "build.log").read_text(encoding="utf-8", errors="replace")[-700:]
         tampered = undo_protected()
         if tampered:
             failure = f"You changed protected files (now restored): {tampered}"
@@ -247,14 +277,16 @@ def do_task(model, task, studio):
                 (ROOT / "help").mkdir(exist_ok=True)
                 with open(ROOT / "help" / "PLAYTEST_ME.md", "a", encoding="utf-8") as f:
                     f.write(f"- [ ] {task['id']} {task['title']}: {task['human']}\n")
-            save(f"{task['id']}: {task['title']}")
             log(f"{task['id']} DONE")
+            save(f"{task['id']}: {task['title']}")
+            (WORK / "current").unlink(missing_ok=True)
             return True
         log(f"rejected: {failure.strip().splitlines()[-1][:200] if failure.strip() else 'unknown'}")
         failures.append(failure)
         patch = fingerprint() or patch
     discard()
     give_up(task, failures, patch)
+    (WORK / "current").unlink(missing_ok=True)
     return False
 
 def next_task(studio):
@@ -303,6 +335,8 @@ def main():
     parser.add_argument("--audits", type=int, default=2, help="audit rounds when the backlog is empty")
     parser.add_argument("--retry", help="forget the blocked state of one task")
     args = parser.parse_args()
+    if not args.doctor:
+        recover()
 
     if args.retry:
         state = read_json(STATE, {})
