@@ -129,7 +129,7 @@ def run_agent(model, agent, prompt, studio):
     override = {
         "provider": {"lmstudio": {"options": {"baseURL": BASE_URL},
                                   "models": {model: {"name": model, "temperature": True, "reasoning": True, "tool_call": True,
-                                             "limit": {"context": 65536, "output": 16384}}}}},
+                                             "limit": {"context": 32768, "output": 8192}}}}},
         "mcp": {"roblox": {"type": "local", "command": command, "enabled": studio},
                 "github": {"enabled": bool(os.environ.get("GITHUB_PAT"))}},
     }
