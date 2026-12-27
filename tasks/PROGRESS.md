@@ -8,7 +8,7 @@
 - T05 Bots, so a lone player has a fight: to do
 - T06 Match rules: blocked
 - T07 Full match loop and HUD: to do
-- T08 War machine stats: to do
+- T08 War machine stats: blocked
 - T09 Call down and pilot a war machine: to do
 - T10 Battery rules: to do
 - T11 Battery ride and steal in game: to do
@@ -42,4 +42,12 @@
 2026-12-27 16:33 T06 attempt 3: Match rules
 2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8768 tokens) exceeds the available context size (8192 tokens), try increas
 2026-12-27 16:33 saving: T06: blocked, help requested
+2026-12-27 16:33 NOTIFY: T06 is stuck. Send help/T06.md to Claude.
+2026-12-27 16:33 T08 attempt 1: War machine stats
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8465 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 T08 attempt 2: War machine stats
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8778 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 T08 attempt 3: War machine stats
+2026-12-27 16:33 rejected: [91m[1mError: [0m{"message":"Engine protocol predict request returned 400: {\"error\":{\"code\":400,\"message\":\"request (8794 tokens) exceeds the available context size (8192 tokens), try increas
+2026-12-27 16:33 saving: T08: blocked, help requested
 ```
